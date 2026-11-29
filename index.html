@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3ed">
-  <meta name="description" content="A little corner of the internet for the things Yixin works on, thinks about, and enjoys.">
+  <meta name="theme-color" content="#f7f8f2">
+  <meta name="description" content="Yixin Guo's personal site about computer vision, graphics, powerlifting, and reading.">
   <meta property="og:title" content="Yixin Guo — A curious mind, with many interests">
   <meta property="og:description" content="Research, projects, strength sports, books, and everything in between.">
   <title>Yixin Guo — A curious mind, with many interests</title>
@@ -14,300 +14,159 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Yixin Guo, home">Yixin Guo<span>.</span></a>
+  <header class="site-header section-shell">
+    <a class="wordmark" href="#top" aria-label="Yixin Guo, home">Yixin Guo</a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#work">Work</a>
       <a href="#beyond">Beyond</a>
       <a href="#now">Now</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <a class="header-link" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
   </header>
 
-  <main id="main">
-    <section class="hero section-shell" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> A PERSONAL SPACE · EST. 2026</p>
+  <main id="main" class="section-shell">
+    <section class="hero" id="top">
+      <div>
         <h1>A curious mind,<br><em>with many interests.</em></h1>
         <p class="hero-lede">
           I'm Yixin, a computer science student at Tsinghua University.
-          This is a little corner of the internet for the things I work on,
-          the things I enjoy, and everything in between.
+          I'm interested in what happens when you ask a computer to show the
+          same scene from a camera that was never there. Away from my desk,
+          I train with the university powerlifting team and read about history
+          and institutions.
         </p>
-        <div class="hero-actions">
-          <a class="text-link" href="#work">Explore what I do <span aria-hidden="true">↓</span></a>
-          <span class="hero-note">Research · Strength sports · Books · Ideas</span>
-        </div>
+        <a class="text-link" href="#work">Explore what I do <span aria-hidden="true">↓</span></a>
       </div>
-
-      <aside class="hero-art" aria-label="A visual note about curiosity">
-        <div class="art-orbit art-orbit-one"></div>
-        <div class="art-orbit art-orbit-two"></div>
-        <div class="art-sun"></div>
-        <div class="art-line art-line-one"></div>
-        <div class="art-line art-line-two"></div>
-        <div class="art-caption">
-          <span>ALWAYS</span>
-          <strong>LOOK<br> CLOSER.</strong>
-          <small>There is usually<br>more to discover.</small>
-        </div>
-        <span class="art-index">01 / MANY DIRECTIONS</span>
-      </aside>
+      <figure class="hero-photo" id="seaside">
+        <img src="assets/photos/seaside.webp" width="600" height="800"
+          alt="Yixin smiling on sunlit stone steps beside the sea">
+      </figure>
     </section>
 
-    <section class="intro-strip section-shell" id="about">
-      <p class="section-kicker">01 / A LITTLE ABOUT ME</p>
-      <div class="intro-content">
-        <h2>Interested in how things work —<br><em>and what else is out there.</em></h2>
-        <div class="intro-text">
+    <section class="section-row" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="prose">
+        <p>
+          I like getting into the geometry behind a moving camera. A shift in
+          viewpoint can reveal parts of a scene that the original camera never
+          saw, and the video still has to make sense from frame to frame.
+        </p>
+        <p>
+          Building a path tracer gave me another way to explore how images
+          are made. I could change how the renderer sampled light or handled a
+          material and see the effect in the next image.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-row" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Work</h2>
+      <div>
+        <article class="work-item">
+          <p class="work-meta">3D vision · ECCV 2026 · Second author</p>
+          <h3>Camera-controlled video generation</h3>
           <p>
-            I study Computer Science and Technology at Tsinghua University.
-            I'm drawn to questions that reward careful understanding: the
-            geometry behind a moving camera, the behavior of a complex system,
-            or the small details that make an unfamiliar subject worth exploring.
+            Research on generating videos from camera trajectories, using
+            depth and 3D geometry to make viewpoint changes more controllable.
           </p>
+          <a class="text-link" href="https://arxiv.org/abs/2601.10214" target="_blank" rel="noreferrer">
+            Read the paper <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="work-item">
+          <p class="work-meta">Data generation · Unreal Engine 5 · Python</p>
+          <h3>Scenes, people &amp; camera motion</h3>
           <p>
-            Outside my studies, I spend time powerlifting, reading, and following
-            interesting questions into places I didn't expect to visit.
+            Building scripted workflows for synthetic scene generation,
+            with varied character movement and camera trajectories for
+            research in 3D vision.
           </p>
-          <div class="about-facts">
-            <span>Based at Tsinghua University</span>
-            <span>Computer Science</span>
-            <span>Curiosity, in many directions</span>
-          </div>
-        </div>
+        </article>
+
+        <article class="work-item">
+          <p class="work-meta">Computer graphics · C++</p>
+          <h3>A path tracing renderer</h3>
+          <p>
+            A graphics project exploring ray tracing, lighting, materials,
+            textures, sampling, and denoising — with rendered images as
+            the most satisfying form of debugging.
+          </p>
+        </article>
+
+        <article class="work-item">
+          <p class="work-meta">Meituan internship · Autonomous driving</p>
+          <h3>Making complex driving events easier to inspect</h3>
+          <p>
+            Worked on condensing multimodal autonomous-driving event context
+            into structured summaries for downstream analysis, exploring
+            how complex cases can become easier for language models to read.
+          </p>
+        </article>
+
+        <p class="section-note">
+          Some work is collaborative. The descriptions here focus on my own areas
+          of involvement; project details are kept at a public, high level.
+        </p>
       </div>
     </section>
 
-    <section class="work-section section-shell" id="work">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">02 / THINGS I WORK ON</p>
-          <h2>Work, projects <em>& experiments.</em></h2>
-        </div>
-        <p class="section-aside">A selection of research and projects.<br>More context than a list of bullet points.</p>
-      </div>
-
-      <div class="work-grid">
-        <article class="work-card work-card-featured">
-          <div class="work-visual visual-camera">
-            <span class="visual-label">RESEARCH / 3D VISION</span>
-            <div class="camera-scene">
-              <div class="scene-frame"></div>
-              <div class="scene-frame scene-frame-back"></div>
-              <div class="scene-path"></div>
-              <span class="scene-point point-a"></span>
-              <span class="scene-point point-b"></span>
-              <span class="scene-point point-c"></span>
-            </div>
-            <span class="visual-number">01</span>
-          </div>
-          <div class="work-card-body">
-            <div class="work-meta"><span>ECCV 2026</span><span>SECOND AUTHOR</span></div>
-            <h3>Camera-controlled video generation</h3>
+    <section class="section-row" id="beyond" aria-labelledby="beyond-title">
+      <h2 id="beyond-title">Beyond</h2>
+      <div>
+        <div class="interest-grid">
+          <article>
+            <h3>Powerlifting</h3>
             <p>
-              Research on generating videos from camera trajectories, using
-              depth and 3D geometry to make viewpoint changes more controllable.
+              I'm part of the Tsinghua University powerlifting team.
+              Training and competition bring a different kind of challenge:
+              patience, technique, repetition, and learning to trust a process.
             </p>
-            <a class="card-link" href="https://arxiv.org/abs/2601.10214" target="_blank" rel="noreferrer">
-              Read the paper <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
-
-        <article class="work-card">
-          <div class="work-visual visual-unreal">
-            <span class="visual-label">RESEARCH / DATA GENERATION</span>
-            <div class="unreal-shape shape-one"></div>
-            <div class="unreal-shape shape-two"></div>
-            <div class="unreal-horizon"></div>
-            <span class="visual-number">02</span>
-          </div>
-          <div class="work-card-body">
-            <div class="work-meta"><span>UNREAL ENGINE 5</span><span>PYTHON</span></div>
-            <h3>Scenes, people & camera motion</h3>
-            <p>
-              Building scripted workflows for synthetic scene generation,
-              with varied character movement and camera trajectories for
-              research in 3D vision.
-            </p>
-            <span class="card-note">A continuing exploration</span>
-          </div>
-        </article>
-
-        <article class="work-card">
-          <div class="work-visual visual-render">
-            <span class="visual-label">COMPUTER GRAPHICS / C++</span>
-            <div class="render-sphere sphere-large"></div>
-            <div class="render-sphere sphere-small"></div>
-            <div class="render-floor"></div>
-            <span class="visual-number">03</span>
-          </div>
-          <div class="work-card-body">
-            <div class="work-meta"><span>GRAPHICS PROJECT</span><span>PATH TRACING</span></div>
-            <h3>A path tracing renderer</h3>
-            <p>
-              A graphics project exploring ray tracing, lighting, materials,
-              textures, sampling, and denoising — with rendered images as
-              the most satisfying form of debugging.
-            </p>
-            <span class="card-note">A project built from the pixels up</span>
-          </div>
-        </article>
-
-        <article class="work-card">
-          <div class="work-visual visual-mobility">
-            <span class="visual-label">INTERNSHIP / MULTIMODAL SYSTEMS</span>
-            <div class="road-line road-line-one"></div>
-            <div class="road-line road-line-two"></div>
-            <div class="road-node node-one"></div>
-            <div class="road-node node-two"></div>
-            <div class="road-node node-three"></div>
-            <span class="visual-number">04</span>
-          </div>
-          <div class="work-card-body">
-            <div class="work-meta"><span>MEITUAN</span><span>AUTONOMOUS DRIVING</span></div>
-            <h3>Making complex driving events easier to inspect</h3>
-            <p>
-              Worked on condensing multimodal autonomous-driving event context
-              into structured summaries for downstream analysis, exploring
-              how complex cases can become easier for language models to read.
-            </p>
-            <span class="card-note">Selected internship experience</span>
-          </div>
-        </article>
-      </div>
-      <p class="section-footnote">
-        Some work is collaborative. The descriptions here focus on my own areas
-        of involvement; project details are kept at a public, high level.
-      </p>
-    </section>
-
-    <section class="beyond-section" id="beyond">
-      <div class="section-shell">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">03 / BEYOND THE SCREEN</p>
-            <h2>Other things that make <em>me, me.</em></h2>
-          </div>
-          <p class="section-aside">Not everything needs to become a project.<br>Some things are simply worth enjoying.</p>
-        </div>
-
-        <div class="beyond-grid">
-          <article class="beyond-card power-card">
-            <div class="beyond-art power-art">
-              <div class="barbell">
-                <span class="plate plate-left"></span>
-                <span class="bar"></span>
-                <span class="plate plate-right"></span>
-              </div>
-              <span class="art-small-label">STRENGTH / PATIENCE / PRACTICE</span>
-            </div>
-            <div class="beyond-copy">
-              <p class="mini-kicker">A DIFFERENT KIND OF FOCUS</p>
-              <h3>Powerlifting</h3>
-              <p>
-                I'm part of the Tsinghua University powerlifting team.
-                Training and competition bring a different kind of challenge:
-                patience, technique, repetition, and learning to trust a process.
-              </p>
-              <div class="achievement-line">
-                <strong>Weight-class champion</strong>
-                <span>·</span>
-                <strong>Overall runner-up</strong>
-                <small>University competition</small>
-              </div>
-            </div>
+            <p class="section-note">Weight-class champion and overall runner-up in university competition.</p>
           </article>
 
-          <article class="beyond-card reading-card">
-            <div class="beyond-art reading-art">
-              <div class="book book-back"></div>
-              <div class="book book-front">
-                <span>NOTES<br>FROM<br>THE MARGINS</span>
-              </div>
-              <span class="art-small-label">HISTORY / PEOPLE / IDEAS</span>
-            </div>
-            <div class="beyond-copy">
-              <p class="mini-kicker">A PLACE TO WANDER</p>
-              <h3>Books & ideas</h3>
-              <p>
-                I enjoy reading beyond my technical field, especially when a
-                book offers a new way to think about people, institutions,
-                history, or the systems we live in.
-              </p>
-              <div class="topic-tags">
-                <span>History</span><span>Complex systems</span><span>Unexpected questions</span>
-              </div>
-            </div>
+          <article>
+            <h3>Books &amp; ideas</h3>
+            <p>
+              I enjoy reading beyond my technical field, especially when a
+              book offers a new way to think about people, institutions,
+              history, or the systems we live in.
+            </p>
           </article>
         </div>
 
-        <div class="moments-heading">
-          <div>
-            <p class="section-kicker">A FEW MOMENTS</p>
-            <h3>Small snapshots of life.</h3>
-          </div>
-          <p>Training days, places, and the little things worth keeping.</p>
-        </div>
-        <div class="moments-grid">
-          <figure class="moment">
-            <div class="moment-visual moment-training" style="--photo: url('assets/photos/training.jpg')">
-              <span>01</span>
-            </div>
-            <figcaption>Between sets <small>Training</small></figcaption>
-          </figure>
-          <figure class="moment">
-            <div class="moment-visual moment-reading" style="--photo: url('assets/photos/reading.jpg')">
-              <span>02</span>
-            </div>
-            <figcaption>Pages & margins <small>Reading</small></figcaption>
-          </figure>
-          <figure class="moment">
-            <div class="moment-visual moment-places" style="--photo: url('assets/photos/places.jpg')">
-              <span>03</span>
-            </div>
-            <figcaption>Somewhere along the way <small>Places</small></figcaption>
-          </figure>
-        </div>
-        <p class="gallery-note">These are visual placeholders for your own photographs. Add a few real moments whenever you feel like it.</p>
+        <section class="moments" id="moments" aria-labelledby="moments-title">
+          <h3 id="moments-title">Moments</h3>
+          <p><a class="text-link" href="#seaside">By the water <span aria-hidden="true">↑</span></a></p>
+        </section>
       </div>
     </section>
 
-    <section class="now-section section-shell" id="now">
-      <div class="now-label">
-        <p class="section-kicker">04 / NOW</p>
-        <span class="now-dot"></span>
-      </div>
-      <div class="now-content">
-        <h2>At the moment,</h2>
+    <section class="section-row" id="now" aria-labelledby="now-title">
+      <h2 id="now-title">Now</h2>
+      <div class="prose">
         <p>
           I'm exploring computer vision and graphics, spending time under the
           barbell, and reading about history and institutions. There are always
           a few questions waiting in the background.
         </p>
-        <span class="updated-label">A small snapshot · November 2026</span>
+        <p class="section-note"><time datetime="2026-11">November 2026</time></p>
       </div>
-      <div class="now-decoration" aria-hidden="true">↗</div>
     </section>
 
-    <section class="contact-section section-shell" id="contact">
-      <p class="section-kicker">05 / GET IN TOUCH</p>
-      <div class="contact-content">
-        <h2>Have a question,<br><em>a good book, or an idea?</em></h2>
-        <p>I'd be happy to hear from you.</p>
+    <section class="section-row" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div class="prose">
+        <p>Have a question, a good book, or an idea? I'd be happy to hear from you.</p>
         <div class="contact-links" data-contact-links></div>
-        <p class="contact-placeholder" data-contact-placeholder>
-          Contact links can be added here before the site goes public.
-        </p>
+        <p class="section-note" data-contact-placeholder>Contact links are forthcoming.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer section-shell">
-    <a class="wordmark" href="#top">Yixin Guo<span>.</span></a>
-    <p>Made with curiosity. Updated occasionally.</p>
+    <a class="wordmark" href="#top">Yixin Guo</a>
     <span>© <span data-current-year>2026</span></span>
   </footer>
 
