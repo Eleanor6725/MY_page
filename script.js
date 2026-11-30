@@ -31,4 +31,93 @@
 
   const year = document.querySelector("[data-current-year]");
   if (year) year.textContent = new Date().getFullYear();
+
+  const book = document.querySelector("[data-viewbook]");
+  if (!book) return;
+
+  const pages = Array.from(book.querySelectorAll("[data-book-page]"));
+  const stage = book.querySelector(".book-stage");
+  const controls = book.querySelector("[data-book-controls]");
+  const choices = Array.from(controls.querySelectorAll("input"));
+  const previousButton = controls.querySelector("[data-book-prev]");
+  const nextButton = controls.querySelector("[data-book-next]");
+  const status = controls.querySelector("[data-book-status]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let currentIndex = 0;
+  let finishTurn;
+  let swipeStart;
+
+  function showPage(index, animate = true) {
+    if (index < 0 || index >= pages.length || index === currentIndex) return;
+    finishTurn?.();
+
+    const current = pages[currentIndex];
+    const next = pages[index];
+    const forward = index > currentIndex;
+    current.classList.remove("is-current");
+    current.inert = true;
+    next.classList.add("is-current");
+    next.inert = false;
+    currentIndex = index;
+    choices[index].checked = true;
+    status.textContent = choices[index].labels[0].textContent.trim();
+    previousButton.setAttribute("aria-disabled", String(index === 0));
+    nextButton.setAttribute("aria-disabled", String(index === pages.length - 1));
+
+    if (!animate || reducedMotion.matches || !next.animate) return;
+
+    book.dataset.turn = forward ? "left" : "right";
+    current.classList.add("is-turning");
+    const animation = current.animate([
+      { transform: "rotateY(0deg)", filter: "brightness(1)" },
+      { transform: `rotateY(${forward ? -86 : 86}deg)`, filter: "brightness(.88)" }
+    ], {
+      duration: 760,
+      easing: "cubic-bezier(.45, .05, .55, .95)",
+      fill: "both"
+    });
+    finishTurn = () => {
+      animation.onfinish = null;
+      animation.cancel();
+      current.classList.remove("is-turning");
+      delete book.dataset.turn;
+      finishTurn = undefined;
+    };
+    animation.onfinish = finishTurn;
+  }
+
+  controls.addEventListener("change", (event) => showPage(choices.indexOf(event.target)));
+  previousButton.addEventListener("click", () => showPage(currentIndex - 1));
+  nextButton.addEventListener("click", () => showPage(currentIndex + 1));
+  controls.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!offset) return;
+    event.preventDefault();
+    showPage(currentIndex + offset);
+    if (choices.includes(event.target)) choices[currentIndex].focus();
+  });
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch" || !event.isPrimary) return;
+    swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  stage.addEventListener("pointerup", (event) => {
+    if (swipeStart?.id !== event.pointerId) return;
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = undefined;
+    if (Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      showPage(currentIndex + (dx < 0 ? 1 : -1));
+    }
+  });
+  stage.addEventListener("pointercancel", () => { swipeStart = undefined; });
+  reducedMotion.addEventListener("change", () => finishTurn?.());
+  for (const link of document.querySelectorAll('a[href="#top"], a[href="#seaside"]')) {
+    link.addEventListener("click", () => showPage(0, false));
+  }
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#top" || location.hash === "#seaside") showPage(0, false);
+  });
+  choices[0].checked = true;
+  controls.hidden = false;
 })();

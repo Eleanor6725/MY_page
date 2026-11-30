@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8f2">
   <meta name="description" content="Yixin Guo's personal site about computer vision, graphics, powerlifting, and reading.">
-  <meta property="og:title" content="Yixin Guo — A curious mind, with many interests">
+  <meta property="og:title" content="Yixin Guo — Turning to see me all sides">
   <meta property="og:description" content="Research, projects, strength sports, books, and everything in between.">
-  <title>Yixin Guo — A curious mind, with many interests</title>
+  <title>Yixin Guo — Turning to see me all sides</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -26,22 +26,48 @@
   </header>
 
   <main id="main" class="section-shell">
-    <section class="hero" id="top">
-      <div>
-        <h1>A curious mind,<br><em>with many interests.</em></h1>
-        <p class="hero-lede">
-          I'm Yixin, a computer science student at Tsinghua University.
-          I'm interested in what happens when you ask a computer to show the
-          same scene from a camera that was never there. Away from my desk,
-          I train with the university powerlifting team and read about history
-          and institutions.
-        </p>
-        <a class="text-link" href="#work">Explore what I do <span aria-hidden="true">↓</span></a>
+    <section class="viewbook" id="top" aria-label="Turning to see me all sides" data-viewbook>
+      <div class="book-stage">
+        <div class="book-page book-cover is-current" data-book-page>
+          <div>
+            <h1 class="book-title">Turning to see<br><em>me all sides</em></h1>
+            <p class="book-lede">I'm Yixin, a computer science student at Tsinghua University.</p>
+          </div>
+          <figure class="hero-photo" id="seaside">
+            <img src="assets/photos/seaside.webp" width="600" height="800"
+              alt="Yixin smiling on sunlit stone steps beside the sea">
+          </figure>
+        </div>
+        <div class="book-page book-story" data-book-page inert>
+          <h2 class="book-title">A camera that was <em>never there.</em></h2>
+          <p class="book-lede">I'm interested in what happens when you ask a computer to show the same scene from a camera that was never there.</p>
+          <a class="text-link" href="#work">See my work <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="book-page book-story" data-book-page inert>
+          <h2 class="book-title">Under the <em>barbell.</em></h2>
+          <p class="book-lede">I train with the university powerlifting team. It’s where I get to practice patience, technique, and repetition.</p>
+          <a class="text-link" href="#powerlifting">More on training <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="book-page book-story" data-book-page inert>
+          <h2 class="book-title">Between the <em>pages.</em></h2>
+          <p class="book-lede">I read about history and institutions, especially when a book changes how I think about the systems we live in.</p>
+          <a class="text-link" href="#reading">More on reading <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
-      <figure class="hero-photo" id="seaside">
-        <img src="assets/photos/seaside.webp" width="600" height="800"
-          alt="Yixin smiling on sunlit stone steps beside the sea">
-      </figure>
+      <div class="book-controls" data-book-controls hidden>
+        <fieldset class="book-pages">
+          <legend class="visually-hidden">Choose a page</legend>
+          <label><input class="visually-hidden" type="radio" name="book-page" checked><span>Intro</span></label>
+          <label><input class="visually-hidden" type="radio" name="book-page"><span>Research</span></label>
+          <label><input class="visually-hidden" type="radio" name="book-page"><span>Training</span></label>
+          <label><input class="visually-hidden" type="radio" name="book-page"><span>Reading</span></label>
+        </fieldset>
+        <div class="book-steps">
+          <button class="book-step" type="button" data-book-prev aria-disabled="true"><span aria-hidden="true">←</span> Previous</button>
+          <button class="book-step" type="button" data-book-next>Next <span aria-hidden="true">→</span></button>
+        </div>
+        <span class="visually-hidden" role="status" data-book-status></span>
+      </div>
     </section>
 
     <section class="section-row" id="about" aria-labelledby="about-title">
@@ -116,7 +142,7 @@
       <h2 id="beyond-title">Beyond</h2>
       <div>
         <div class="interest-grid">
-          <article>
+          <article id="powerlifting">
             <h3>Powerlifting</h3>
             <p>
               I'm part of the Tsinghua University powerlifting team.
@@ -126,7 +152,7 @@
             <p class="section-note">Weight-class champion and overall runner-up in university competition.</p>
           </article>
 
-          <article>
+          <article id="reading">
             <h3>Books &amp; ideas</h3>
             <p>
               I enjoy reading beyond my technical field, especially when a

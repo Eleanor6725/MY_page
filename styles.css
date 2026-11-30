@@ -46,6 +46,16 @@ a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
 .skip-link:focus { transform: none; color: var(--paper); }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .section-shell {
   width: min(var(--shell), calc(100% - 2 * clamp(20px, 6vw, 64px)));
   margin-inline: auto;
@@ -87,26 +97,142 @@ a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
 .main-nav a:hover { text-decoration: underline; }
 
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(248px, 28vw, 280px);
-  align-items: center;
-  gap: 36px clamp(32px, 8vw, 84px);
-  padding: clamp(56px, 8vw, 108px) clamp(0px, 3.5vw, 48px) clamp(60px, 8vw, 106px) 0;
+.viewbook {
+  margin-block: 16px clamp(28px, 5vw, 56px);
 }
 
-h1 {
+.book-stage {
+  display: grid;
+  min-block-size: clamp(480px, calc(100svh - 180px), 630px);
+  overflow: clip;
+  perspective: 1600px;
+  touch-action: pan-y pinch-zoom;
+}
+
+.book-page {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: center;
+  padding-block: clamp(28px, 6vw, 72px);
+  background: var(--paper);
+  visibility: hidden;
+}
+
+.book-page.is-current,
+.book-page.is-turning {
+  visibility: visible;
+}
+
+.book-page.is-turning {
+  z-index: 1;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  box-shadow: 12px 0 24px rgba(35, 57, 42, .14);
+  pointer-events: none;
+}
+
+.viewbook[data-turn="right"] .book-page.is-turning {
+  transform-origin: right center;
+  box-shadow: -12px 0 24px rgba(35, 57, 42, .14);
+}
+
+.book-cover {
+  grid-template-columns: minmax(0, 1fr) clamp(248px, 28vw, 280px);
+  align-items: center;
+  gap: 28px clamp(32px, 8vw, 84px);
+  padding-inline-end: clamp(16px, 3.5vw, 48px);
+}
+
+.book-story {
+  padding-inline: clamp(20px, 8vw, 100px);
+  background: #eef2e9;
+}
+
+.book-title {
   font-size: clamp(2.5rem, 5.65vw, 4.75rem);
   line-height: 1.06;
   letter-spacing: -.055em;
 }
 
-h1 em { color: var(--green); }
+.book-title em { color: var(--green); }
 
-.hero-lede {
-  max-width: 46ch;
-  margin: 24px 0 20px;
+.book-lede {
+  max-width: 44ch;
+  margin-top: 22px;
   font-size: clamp(1rem, 1.65vw, 1.125rem);
+}
+
+.book-story .text-link {
+  justify-self: start;
+  margin-top: 18px;
+}
+
+.book-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  border-block-start: 1px solid var(--line);
+}
+
+.book-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(12px, 3vw, 28px);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.book-pages label { cursor: pointer; }
+
+.book-pages label span,
+.book-step {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.book-pages label span { border-bottom: 2px solid transparent; }
+
+.book-pages label:hover span,
+.book-pages input:checked + span {
+  color: var(--ink);
+}
+
+.book-pages input:checked + span { border-bottom-color: var(--green); }
+
+.book-pages input:focus-visible + span,
+.book-step:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.book-steps {
+  display: flex;
+  gap: clamp(16px, 3vw, 26px);
+}
+
+.book-step {
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.book-step:not([aria-disabled="true"]):hover { text-decoration: underline; }
+
+.book-step[aria-disabled="true"] {
+  opacity: .55;
+  cursor: default;
 }
 
 .text-link {
@@ -116,7 +242,6 @@ h1 em { color: var(--green); }
 }
 
 .text-link span { margin-inline-start: 3px; }
-.hero-photo { width: 100%; }
 
 .hero-photo img {
   display: block;
@@ -215,9 +340,11 @@ h3 {
     padding-block: 17px 10px;
   }
 
-  .hero {
+  .book-stage { min-block-size: clamp(440px, calc(100svh - 215px), 560px); }
+
+  .book-cover {
     grid-template-columns: 1fr;
-    gap: 28px;
+    justify-items: start;
     padding-inline: 0;
   }
 
