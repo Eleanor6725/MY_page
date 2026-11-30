@@ -39,8 +39,8 @@
   const stage = book.querySelector(".book-stage");
   const controls = book.querySelector("[data-book-controls]");
   const choices = Array.from(controls.querySelectorAll("input"));
-  const previousButton = controls.querySelector("[data-book-prev]");
-  const nextButton = controls.querySelector("[data-book-next]");
+  const previousButton = book.querySelector("[data-book-prev]");
+  const nextButton = book.querySelector("[data-book-next]");
   const status = controls.querySelector("[data-book-status]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let currentIndex = 0;
@@ -89,7 +89,8 @@
   controls.addEventListener("change", (event) => showPage(choices.indexOf(event.target)));
   previousButton.addEventListener("click", () => showPage(currentIndex - 1));
   nextButton.addEventListener("click", () => showPage(currentIndex + 1));
-  controls.addEventListener("keydown", (event) => {
+  book.addEventListener("keydown", (event) => {
+    if (!controls.contains(event.target) && event.target !== previousButton && event.target !== nextButton) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
     if (!offset) return;
@@ -120,4 +121,6 @@
   });
   choices[0].checked = true;
   controls.hidden = false;
+  previousButton.hidden = false;
+  nextButton.hidden = false;
 })();

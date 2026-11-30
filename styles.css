@@ -101,8 +101,18 @@ a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
   margin-block: 16px clamp(28px, 5vw, 56px);
 }
 
+.book-frame {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  grid-template-areas: "previous stage next";
+  align-items: center;
+  gap: 10px;
+  padding-inline: 10px;
+}
+
 .book-stage {
   display: grid;
+  grid-area: stage;
   min-block-size: clamp(480px, calc(100svh - 180px), 630px);
   overflow: clip;
   perspective: 1600px;
@@ -149,7 +159,7 @@ a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 }
 
 .book-title {
-  font-size: clamp(2.5rem, 5.65vw, 4.75rem);
+  font-size: clamp(2rem, 4.65vw, 3.875rem);
   line-height: 1.06;
   letter-spacing: -.055em;
 }
@@ -167,18 +177,12 @@ a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
   margin-top: 18px;
 }
 
-.book-controls:not([hidden]) {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  column-gap: 12px;
-  border-block-start: 1px solid var(--line);
-}
+.book-controls { margin-top: 8px; }
 
 .book-pages {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0 clamp(12px, 3vw, 28px);
   min-inline-size: 0;
   margin: 0;
@@ -188,8 +192,7 @@ a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
 .book-pages label { cursor: pointer; }
 
-.book-pages label span,
-.book-step {
+.book-pages label span {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -213,25 +216,29 @@ a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
   outline-offset: 3px;
 }
 
-.book-steps {
-  display: flex;
-  gap: clamp(16px, 3vw, 26px);
-}
-
-.book-step {
-  gap: 7px;
+.book-step:not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
   padding: 0;
-  border: 0;
-  background: none;
-  color: var(--green);
-  font-family: inherit;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 1.625rem/1 system-ui, sans-serif;
   cursor: pointer;
 }
 
-.book-step:not([aria-disabled="true"]):hover { text-decoration: underline; }
+.book-step-prev { grid-area: previous; }
+.book-step-next { grid-area: next; }
 
-.book-step[aria-disabled="true"] {
-  opacity: .55;
+.book-step:not([hidden], [aria-disabled="true"]):hover { background: var(--green); }
+
+.book-step[aria-disabled="true"]:not([hidden]) {
+  border-color: var(--line);
+  background: #e4ebe0;
+  color: var(--muted);
   cursor: default;
 }
 
@@ -340,12 +347,21 @@ h3 {
     padding-block: 17px 10px;
   }
 
+  .book-frame {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "stage stage" "previous next";
+    padding: 0 0 10px;
+  }
+
   .book-stage { min-block-size: clamp(440px, calc(100svh - 215px), 560px); }
+
+  .book-step-prev { margin-inline-start: 10px; }
+  .book-step-next { justify-self: end; margin-inline-end: 10px; }
 
   .book-cover {
     grid-template-columns: 1fr;
     justify-items: start;
-    padding-inline: 0;
+    padding-inline: 20px;
   }
 
   .hero-photo { width: min(55vw, 224px); }
