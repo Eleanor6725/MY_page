@@ -267,6 +267,14 @@ a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
   border-top: 1px solid var(--line);
 }
 
+[data-detail][hidden],
+[data-beyond-topic][hidden] { display: none; }
+
+.detail-back:not([hidden]) {
+  display: inline-block;
+  margin-top: 8px;
+}
+
 h2 {
   font-size: clamp(1.625rem, 2.8vw, 2.25rem);
   line-height: 1.2;
@@ -282,7 +290,6 @@ h3 {
 .prose { max-width: 65ch; }
 
 .prose > p + p,
-.prose > .contact-links:not(:empty),
 .work-item .text-link,
 .interest-grid .section-note {
   margin-top: 12px;
@@ -314,10 +321,19 @@ h3 {
   gap: 28px clamp(24px, 5vw, 50px);
 }
 
+.interest-grid[data-single-topic] {
+  display: block;
+  max-width: 65ch;
+}
+
 .moments {
-  margin-top: 28px;
+  grid-column: 1 / -1;
   padding-top: 20px;
   border-top: 1px solid var(--line);
+}
+
+.interest-grid[data-single-topic] > .moments {
+  margin-top: 24px;
 }
 
 .moments h3 { margin-bottom: 4px; }
@@ -329,16 +345,26 @@ h3 {
 }
 
 .contact-links:empty { display: none; }
-.contact-links + .section-note { margin-top: 8px; }
 
 .site-footer {
   min-height: 84px;
+  padding-block: 20px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: .875rem;
 }
 
 .site-footer .wordmark { font-size: 1.125rem; }
+
+.footer-contact { max-width: 55ch; }
+
+.footer-contact h2 {
+  font: 600 .875rem/1.6 system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
+.footer-contact [data-contact-placeholder],
+.footer-contact .contact-links { margin-top: 4px; }
 
 @media (max-width: 680px) {
   .site-header {
@@ -366,6 +392,13 @@ h3 {
 
   .hero-photo { width: min(55vw, 224px); }
   .section-row { grid-template-columns: 1fr; }
+
+  .site-footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .footer-contact { grid-area: 2 / 1 / auto / -1; }
 }
 
 @media (max-width: 460px) {

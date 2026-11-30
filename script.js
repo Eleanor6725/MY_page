@@ -36,6 +36,10 @@
   if (!book) return;
 
   const pages = Array.from(book.querySelectorAll("[data-book-page]"));
+  const pageDetails = pages.map((page) => page.querySelector("[data-detail-link]")?.hash ?? "");
+  const detailSections = document.querySelectorAll("[data-detail]");
+  const beyondTopics = document.querySelector("[data-beyond-topics]");
+  const topics = beyondTopics.querySelectorAll("[data-beyond-topic]");
   const stage = book.querySelector(".book-stage");
   const controls = book.querySelector("[data-book-controls]");
   const choices = Array.from(controls.querySelectorAll("input"));
@@ -47,9 +51,34 @@
   let finishTurn;
   let swipeStart;
 
-  function showPage(index, animate = true) {
-    if (index < 0 || index >= pages.length || index === currentIndex) return;
+  function showDetail(hash) {
+    const target = document.getElementById(hash.slice(1));
+    const topicId = hash === "#moments" ? "powerlifting" : target?.id;
+
+    for (const section of detailSections) {
+      section.hidden = !section.contains(target);
+    }
+
+    beyondTopics.toggleAttribute("data-single-topic", beyondTopics.contains(target));
+    for (const topic of topics) {
+      topic.hidden = topic.id !== topicId && topic !== target;
+    }
+  }
+
+  function detailPage(hash) {
+    if (hash === "#beyond" || hash === "#moments") return pageDetails.indexOf("#powerlifting");
+    return pageDetails.indexOf(hash);
+  }
+
+  function showPage(index, animate = true, detailHash = pageDetails[index]) {
+    if (index < 0 || index >= pages.length) return;
+    showDetail(detailHash);
+    if (index === currentIndex) return;
     finishTurn?.();
+
+    if (animate && detailPage(location.hash) > 0) {
+      history.replaceState(history.state, "", "#pages");
+    }
 
     const current = pages[currentIndex];
     const next = pages[index];
@@ -86,6 +115,18 @@
     animation.onfinish = finishTurn;
   }
 
+  function syncHash() {
+    const hash = location.hash;
+    const index = hash === "#top" || hash === "#seaside" ? 0 : detailPage(hash);
+    if (index < 0) return;
+
+    const target = document.getElementById(hash.slice(1));
+    const needsScroll = target && !target.getClientRects().length;
+    const detailHash = hash === "#moments" ? hash : pageDetails[index];
+    showPage(index, false, detailHash);
+    if (needsScroll) target.scrollIntoView();
+  }
+
   controls.addEventListener("change", (event) => showPage(choices.indexOf(event.target)));
   previousButton.addEventListener("click", () => showPage(currentIndex - 1));
   nextButton.addEventListener("click", () => showPage(currentIndex + 1));
@@ -116,11 +157,14 @@
   for (const link of document.querySelectorAll('a[href="#top"], a[href="#seaside"]')) {
     link.addEventListener("click", () => showPage(0, false));
   }
-  window.addEventListener("hashchange", () => {
-    if (location.hash === "#top" || location.hash === "#seaside") showPage(0, false);
-  });
+  window.addEventListener("hashchange", syncHash);
+  for (const link of document.querySelectorAll("[data-detail-back]")) {
+    link.hidden = false;
+  }
   choices[0].checked = true;
   controls.hidden = false;
   previousButton.hidden = false;
   nextButton.hidden = false;
+  showDetail(pageDetails[0]);
+  syncHash();
 })();

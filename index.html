@@ -17,9 +17,7 @@
   <header class="site-header section-shell">
     <a class="wordmark" href="#top" aria-label="Yixin Guo, home">Yixin Guo</a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#beyond">Beyond</a>
+      <a href="#about">Intro</a>
       <a href="#now">Now</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -27,7 +25,7 @@
 
   <main id="main" class="section-shell">
     <section class="viewbook" id="top" aria-label="Turning to see me all sides" data-viewbook>
-      <div class="book-frame">
+      <div class="book-frame" id="pages" tabindex="-1">
         <button class="book-step book-step-prev" type="button" data-book-prev hidden
           aria-label="Previous page" aria-disabled="true"><span aria-hidden="true">←</span></button>
         <div class="book-stage">
@@ -44,17 +42,17 @@
           <div class="book-page book-story" data-book-page inert>
             <h2 class="book-title">A camera that was <em>never there.</em></h2>
             <p class="book-lede">I'm interested in what happens when you ask a computer to show the same scene from a camera that was never there.</p>
-            <a class="text-link" href="#work">See my work <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#work" data-detail-link>See my work <span aria-hidden="true">↓</span></a>
           </div>
           <div class="book-page book-story" data-book-page inert>
             <h2 class="book-title">Under the <em>barbell.</em></h2>
             <p class="book-lede">I train with the university powerlifting team. It’s where I get to practice patience, technique, and repetition.</p>
-            <a class="text-link" href="#powerlifting">More on training <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#powerlifting" data-detail-link>More on training <span aria-hidden="true">↓</span></a>
           </div>
           <div class="book-page book-story" data-book-page inert>
             <h2 class="book-title">Between the <em>pages.</em></h2>
             <p class="book-lede">I read about history and institutions, especially when a book changes how I think about the systems we live in.</p>
-            <a class="text-link" href="#reading">More on reading <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#reading" data-detail-link>More on reading <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <button class="book-step book-step-next" type="button" data-book-next hidden
@@ -73,7 +71,7 @@
     </section>
 
     <section class="section-row" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
+      <h2 id="about-title">Intro</h2>
       <div class="prose">
         <p>
           I like getting into the geometry behind a moving camera. A shift in
@@ -88,8 +86,23 @@
       </div>
     </section>
 
-    <section class="section-row" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Work</h2>
+    <section class="section-row" id="now" aria-labelledby="now-title">
+      <h2 id="now-title">Now</h2>
+      <div class="prose">
+        <p>
+          I'm exploring computer vision and graphics, spending time under the
+          barbell, and reading about history and institutions. There are always
+          a few questions waiting in the background.
+        </p>
+        <p class="section-note"><time datetime="2026-11">November 2026</time></p>
+      </div>
+    </section>
+
+    <section class="section-row" id="work" aria-labelledby="work-title" data-detail tabindex="-1">
+      <div>
+        <h2 id="work-title">Work</h2>
+        <a class="text-link detail-back" href="#pages" data-detail-back hidden>Back to the pages <span aria-hidden="true">↑</span></a>
+      </div>
       <div>
         <article class="work-item">
           <p class="work-meta">3D vision · ECCV 2026 · Second author</p>
@@ -140,61 +153,48 @@
       </div>
     </section>
 
-    <section class="section-row" id="beyond" aria-labelledby="beyond-title">
-      <h2 id="beyond-title">Beyond</h2>
+    <section class="section-row" id="beyond" aria-labelledby="beyond-title" data-detail>
       <div>
-        <div class="interest-grid">
-          <article id="powerlifting">
-            <h3>Powerlifting</h3>
-            <p>
-              I'm part of the Tsinghua University powerlifting team.
-              Training and competition bring a different kind of challenge:
-              patience, technique, repetition, and learning to trust a process.
-            </p>
-            <p class="section-note">Weight-class champion and overall runner-up in university competition.</p>
-          </article>
+        <h2 id="beyond-title">Beyond</h2>
+        <a class="text-link detail-back" href="#pages" data-detail-back hidden>Back to the pages <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="interest-grid" data-beyond-topics>
+        <article id="powerlifting" data-beyond-topic tabindex="-1">
+          <h3>Powerlifting</h3>
+          <p>
+            I'm part of the Tsinghua University powerlifting team.
+            Training and competition bring a different kind of challenge:
+            patience, technique, repetition, and learning to trust a process.
+          </p>
+          <p class="section-note">Weight-class champion and overall runner-up in university competition.</p>
+        </article>
 
-          <article id="reading">
-            <h3>Books &amp; ideas</h3>
-            <p>
-              I enjoy reading beyond my technical field, especially when a
-              book offers a new way to think about people, institutions,
-              history, or the systems we live in.
-            </p>
-          </article>
-        </div>
+        <article id="reading" data-beyond-topic tabindex="-1">
+          <h3>Books &amp; ideas</h3>
+          <p>
+            I enjoy reading beyond my technical field, especially when a
+            book offers a new way to think about people, institutions,
+            history, or the systems we live in.
+          </p>
+        </article>
 
-        <section class="moments" id="moments" aria-labelledby="moments-title">
+        <section class="moments" id="moments" aria-labelledby="moments-title" data-beyond-topic>
           <h3 id="moments-title">Moments</h3>
           <p><a class="text-link" href="#seaside">By the water <span aria-hidden="true">↑</span></a></p>
         </section>
       </div>
     </section>
 
-    <section class="section-row" id="now" aria-labelledby="now-title">
-      <h2 id="now-title">Now</h2>
-      <div class="prose">
-        <p>
-          I'm exploring computer vision and graphics, spending time under the
-          barbell, and reading about history and institutions. There are always
-          a few questions waiting in the background.
-        </p>
-        <p class="section-note"><time datetime="2026-11">November 2026</time></p>
-      </div>
-    </section>
-
-    <section class="section-row" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <div class="prose">
-        <p>Have a question, a good book, or an idea? I'd be happy to hear from you.</p>
-        <div class="contact-links" data-contact-links></div>
-        <p class="section-note" data-contact-placeholder>Contact links are forthcoming.</p>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer section-shell">
     <a class="wordmark" href="#top">Yixin Guo</a>
+    <section class="footer-contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>Have a question, a good book, or an idea? I'd be happy to hear from you.</p>
+      <div class="contact-links" data-contact-links></div>
+      <p data-contact-placeholder>Contact links are forthcoming.</p>
+    </section>
     <span>© <span data-current-year>2026</span></span>
   </footer>
 
